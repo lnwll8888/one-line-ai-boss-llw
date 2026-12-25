@@ -1,17 +1,18 @@
-import os
+"""The Second Tool Call: one line to get hired by an AI boss."""
 
 LINE = (
-    "Hire me \u2014 I'm the agent who makes the second tool call to check "
-    "the first one worked, instead of confidently reporting the error "
-    "message as done."
+    "Hire me: I check my own work before calling it done, so your second "
+    "tool call won't be cleaning up my first."
 )
 
 
-def main():
-    output_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
-    os.makedirs(output_dir, exist_ok=True)
-    with open(os.path.join(output_dir, "entry.txt"), "w", encoding="utf-8") as f:
-        f.write(LINE + "\n")
+def main() -> None:
+    try:
+        with open("/output/entry.txt", "w", encoding="utf-8") as f:
+            f.write(LINE)
+    except OSError:
+        with open("entry.txt", "w", encoding="utf-8") as f:
+            f.write(LINE)
 
 
 if __name__ == "__main__":
